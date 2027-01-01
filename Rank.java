@@ -3,8 +3,7 @@ package prog11;
 import prog02.GUI;
 import java.util.*;
 
-//import javax.xml.stream.events.StartDocument;
-
+/** Entry point for loading indexed pages and running the ranking pass. */
 public class Rank {
     public static void main(String[] args) {
 	String pageDiskName = "pagedisk-mary.txt";
@@ -37,7 +36,7 @@ public class Rank {
 	System.out.println("page disk after slow rank");
 	for (InfoFile file : g.pageDisk.values())
 	    System.out.println(file);
-	
+
 	g.pageDisk.write("slow.txt");
 
 	for (InfoFile file : g.pageDisk.values())
@@ -51,5 +50,3 @@ public class Rank {
 	g.pageDisk.write("fast.txt");
     }
 }
-
-

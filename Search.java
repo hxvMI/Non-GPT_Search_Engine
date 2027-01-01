@@ -5,6 +5,7 @@ import java.util.*;
 
 import javax.xml.stream.events.StartDocument;
 
+/** Entry point for querying the saved page and word indexes. */
 public class Search {
     public static void main(String[] args) {
 //	String pageDiskName = "pagedisk-mary-ranked.txt";
@@ -43,8 +44,7 @@ public class Search {
 	    GUI gui = new GUI("NotGPT");
 	    while (true) {
 		String input = gui.getInfo("Enter search words.");
-		if (input == null)
-		    return;
+		if (input == null) return;
 		String[] words = input.split("\\s", 0);
 		keyWords.clear();
 		for (String word : words)

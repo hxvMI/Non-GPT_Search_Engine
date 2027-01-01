@@ -3,8 +3,7 @@ package prog11;
 import prog02.GUI;
 import java.util.*;
 
-//import javax.xml.stream.events.StartDocument;
-
+/** Entry point for crawling pages and writing the resulting indexes. */
 public class Collect {
   public static void main(String[] args) {
     Browser browser = new BetterBrowser();
@@ -13,7 +12,7 @@ public class Collect {
     List<String> startingURLs = new ArrayList<String>();
     startingURLs.add("http://www.cs.miami.edu/home/vjm/csc220/google/mary.html");
     // startingURLs.add("http://www.cs.miami.edu/home/vjm/csc220/google2/1.html");
-      
+
     List<String> temp = new ArrayList<String>();
     for (int i = 0; i < startingURLs.size(); i++) {
       temp.add(BetterBrowser.reversePathURL(startingURLs.get(i)));
