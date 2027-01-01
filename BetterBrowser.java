@@ -11,6 +11,7 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 
+/** Loads and parses web pages using jsoup for the crawler. */
 public class BetterBrowser implements Browser {
 
 	private Document doc;
@@ -39,7 +40,7 @@ public class BetterBrowser implements Browser {
 		return encodeSpace(join(list, ".")
                                    + urlString.substring(urlString.indexOf(url.getHost())
 						+ url.getHost().length(), hIndex)).toLowerCase();
-                
+
 	}
 
 	public static String inverseReversePathURL(String urlString) {
@@ -88,9 +89,9 @@ public class BetterBrowser implements Browser {
 	}
 
 	public static String encodeSpace(String s) {
-		
+
 		String r = s.replaceAll("/+", "/");
-		while(r.charAt(r.length()-1) == '/') {
+		while (r.charAt(r.length()-1) == '/') {
 			r = r.substring(0, r.length()-1);
 		}
 		return r;
@@ -114,8 +115,7 @@ public class BetterBrowser implements Browser {
 
 	@Override
 	public List<String> getWords() {
-		if (doc != null && doc.body() != null && !doc.body().text().equals(""))
-			return Arrays.asList(doc.body().text().split("[ ]+"));
+		if (doc != null && doc.body() != null && !doc.body().text().equals("")) return Arrays.asList(doc.body().text().split("[ ]+"));
 		else
 			return new ArrayList<String>();
 	}
@@ -123,8 +123,7 @@ public class BetterBrowser implements Browser {
 	@Override
 	public List<String> getURLs() {
 
-		if (doc == null)
-			return new ArrayList<String>();
+		if (doc == null) return new ArrayList<String>();
 
 		List<String> list = new ArrayList<String>();
 		for (Element e : doc.select("a[href]")) {
